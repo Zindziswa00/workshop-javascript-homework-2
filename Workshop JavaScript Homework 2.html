@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Forecast</title>
+  <style>
+    body {
+      background-color: #ffffff;
+      font-family: Calibri, sans-serif;
+      font-size: 16px;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    .weather-icon {
+      font-size: 27px;
+      margin-top: 30px;
+      margin-bottom: 5px;
+    }
+
+    h1 {
+      font-size: 27px;
+      color: #1E90FF;
+      margin: 0;
+    }
+
+    .subtitle {
+      font-size: 20px;
+      color: black;
+      margin-bottom: 20px;
+    }
+
+    .weather {
+      margin: 20px auto;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .day {
+      background: #f5f0fe;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .day:hover {
+      background: #ffe5b4;
+      transform: scale(1.05);
+      box-shadow: 0px 6px 12px rgba(0,0,0,0.2);
+    }
+
+    .day h3 {
+      margin: 10px 0;
+      font-size: 18px;
+      color: #272044;
+    }
+
+    .temp {
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+
+    .apply-btn {
+      display: inline-block;
+      margin: 30px auto;
+      padding: 12px 24px;
+      background-color: #1E90FF;
+      color: white;
+      border: 2px solid #1E90FF;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+      transition: background 0.3s, color 0.3s;
+      text-decoration: none;
+    }
+
+    .apply-btn:hover {
+      background-color: white;
+      color: #1E90FF;
+    }
+
+    footer {
+      margin: 40px 0 20px;
+      font-size: 14px;
+      color: #272044;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="weather-icon">🌤️</div>
+  <h1>Currently 30° in Durban</h1>
+  <p class="subtitle">(25° / 35°)</p>
+
+  <section class="weather">
+    <div class="day">
+      <h3>Tomorrow</h3>
+      <p>🌤️</p>
+      <p class="temp">26° / 32°</p>
+    </div>
+    <div class="day">
+      <h3>Saturday</h3>
+      <p>⛅</p>
+      <p class="temp">27° / 33°</p>
+    </div>
+    <div class="day">
+      <h3>Sunday</h3>
+      <p>☀️</p>
+      <p class="temp">28° / 34°</p>
+    </div>
+  </section>
+
+  <a href="#" class="apply-btn" onclick="changeCity()">Change City</a>
+
+  <footer>
+    <p>Code by Zindziswa Mndaweni</p>
+  </footer>
+
+<script>
+const cities = {
+  "durban": {
+    current: { temp: 30, desc: "Durban", icon: "🌤️", range: "25° / 35°" },
+    forecast: [
+      { day: "Tomorrow", icon: "🌤️", temp: "26° / 32°" },
+      { day: "Saturday", icon: "⛅", temp: "27° / 33°" },
+      { day: "Sunday", icon: "☀️", temp: "28° / 34°" }
+    ]
+  },
+  "cape town": {
+    current: { temp: 18, desc: "Cape Town", icon: "🌧️", range: "16° / 20°" },
+    forecast: [
+      { day: "Tomorrow", icon: "🌧️", temp: "17° / 21°" },
+      { day: "Saturday", icon: "⛈️", temp: "18° / 22°" },
+      { day: "Sunday", icon: "🌩️", temp: "19° / 23°" }
+    ]
+  },
+  "johannesburg": {
+    current: { temp: 5, desc: "Johannesburg", icon: "❄️", range: "0° / 8°" },
+    forecast: [
+      { day: "Tomorrow", icon: "🌤️", temp: "2° / 10°" },
+      { day: "Saturday", icon: "⛅", temp: "3° / 12°" },
+      { day: "Sunday", icon: "☀️", temp: "4° / 14°" }
+    ]
+  }
+};
+
+const cityMap = {
+  "durban": "durban",
+  "dubane": "durban",
+  "dbn": "durban",
+  "cape town": "cape town",
+  "kaap": "cape town",
+  "ct": "cape town",
+  "johannesburg": "johannesburg",
+  "jozi": "johannesburg",
+  "jhb": "johannesburg"
+};
+
+function changeCity() {
+  let cityInput = prompt("Enter a South African city:");
+  if (!cityInput) return;
+  
+  let key = cityMap[cityInput.trim().toLowerCase()];
+  if (!key) {
+    alert("Sorry, no data for that city.");
+    return;
+  }
+
+  const city = cities[key];
+  document.querySelector(".weather-icon").textContent = city.current.icon;
+  document.querySelector("h1").textContent = `Currently ${city.current.temp}° in ${city.current.desc}`;
+  document.querySelector(".subtitle").textContent = `(${city.current.range})`;
+
+  const days = document.querySelectorAll(".day");
+  city.forecast.forEach((f, i) => {
+    days[i].querySelector("h3").textContent = f.day;
+    days[i].querySelector("p").textContent = f.icon;
+    days[i].querySelector(".temp").textContent = f.temp;
+  });
+}
+</script>
+
+</body>
+</html>
